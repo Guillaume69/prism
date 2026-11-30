@@ -183,7 +183,6 @@ final class LauncherPanelController: NSObject, NSWindowDelegate {
     }
 
     /// Hauteur de la fenêtre : la barre seule en mode compact, la fenêtre entière sinon. Le haut ne bouge pas.
-    /// Hauteur de la fenêtre : la barre seule en mode compact, la fenêtre entière sinon. Le haut ne bouge pas.
     /// La taille de l'interface agrandit la fenêtre ; son contenu garde ses dimensions de base,
     /// agrandies par SwiftUI (`ScaledLauncherView`).
     private func updateHeight(animated: Bool) {
@@ -461,7 +460,8 @@ struct ScaledLauncherView: View {
         let scale = CGFloat(preferences.interfaceScale)
         GeometryReader { proxy in
             LauncherView(model: model, onSearchFieldCreated: onSearchFieldCreated)
-                .frame(width: proxy.size.width / scale, height: proxy.size.height / scale)
+                // En haut : le contenu, plus haut que la fenêtre le temps qu'elle s'agrandisse, ne doit pas être centré.
+                .frame(width: proxy.size.width / scale, height: proxy.size.height / scale, alignment: .top)
                 .scaleEffect(scale, anchor: .topLeading)
         }
     }
